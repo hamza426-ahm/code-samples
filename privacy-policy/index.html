@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy | Hamza's Pinterest App</title>
+  <meta name="description" content="Privacy Policy for Hamza's Pinterest API Application. Learn how we handle your data."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --card: #16161f;
+      --border: rgba(255,255,255,0.07);
+      --accent: #e60023;
+      --accent2: #ff6b8a;
+      --text: #f0f0f5;
+      --muted: #888899;
+      --gradient: linear-gradient(135deg, #e60023, #ff6b8a);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Background orbs */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -200px;
+      left: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(230,0,35,0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -200px;
+      right: -200px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255,107,138,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Header */
+    header {
+      position: relative;
+      z-index: 10;
+      padding: 80px 24px 60px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(230,0,35,0.05) 0%, transparent 100%);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--gradient);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 8px 32px rgba(230,0,35,0.4);
+    }
+
+    .logo-text {
+      font-size: 20px;
+      font-weight: 700;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    header h1 span {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .last-updated {
+      display: inline-block;
+      background: rgba(230,0,35,0.12);
+      border: 1px solid rgba(230,0,35,0.25);
+      color: var(--accent2);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-top: 8px;
+    }
+
+    /* Main */
+    main {
+      position: relative;
+      z-index: 10;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    /* Summary cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .summary-card:hover {
+      border-color: rgba(230,0,35,0.35);
+      transform: translateY(-3px);
+    }
+
+    .summary-card .icon { font-size: 28px; margin-bottom: 10px; }
+    .summary-card .label { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    .summary-card .value { font-size: 15px; font-weight: 600; color: var(--text); }
+
+    /* Sections */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      margin-bottom: 24px;
+      transition: border-color 0.3s;
+    }
+
+    .section:hover { border-color: rgba(230,0,35,0.2); }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .section-num {
+      width: 36px;
+      height: 36px;
+      background: var(--gradient);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(230,0,35,0.3);
+    }
+
+    .section h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .section p {
+      color: #c0c0cc;
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+
+    .section p:last-child { margin-bottom: 0; }
+
+    .section ul {
+      list-style: none;
+      margin: 12px 0;
+    }
+
+    .section ul li {
+      color: #c0c0cc;
+      font-size: 15px;
+      padding: 6px 0 6px 24px;
+      position: relative;
+    }
+
+    .section ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent2);
+      font-weight: 600;
+    }
+
+    /* Highlight box */
+    .highlight {
+      background: rgba(230,0,35,0.07);
+      border: 1px solid rgba(230,0,35,0.2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 16px;
+    }
+
+    .highlight p { margin-bottom: 0; color: #d0d0dd; }
+
+    /* Contact section */
+    .contact-section {
+      background: linear-gradient(135deg, rgba(230,0,35,0.1) 0%, rgba(255,107,138,0.05) 100%);
+      border: 1px solid rgba(230,0,35,0.2);
+      border-radius: 20px;
+      padding: 40px 36px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .contact-section h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .contact-section p { color: var(--muted); margin-bottom: 24px; }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gradient);
+      color: white;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 8px 24px rgba(230,0,35,0.35);
+    }
+
+    .contact-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--accent2);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .section { padding: 24px 20px; }
+      .contact-section { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">📌</div>
+      <span class="logo-text">Pinterest App</span>
+    </div>
+    <h1>Privacy <span>Policy</span></h1>
+    <p style="color:#888899; margin-top:12px; max-width:500px; margin-inline:auto;">
+      We are committed to protecting your privacy and being transparent about how your data is handled.
+    </p>
+    <span class="last-updated">Last Updated: May 24, 2026</span>
+  </header>
+
+  <main>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="icon">🔒</div>
+        <div class="label">Data Storage</div>
+        <div class="value">Not Stored</div>
+      </div>
+      <div class="summary-card">
+        <div class="icon">🤝</div>
+        <div class="label">Third-Party Sharing</div>
+        <div class="value">Never Sold</div>
+      </div>
+      <div class="summary-card">
+        <div class="icon">📍</div>
+        <div class="label">Tracking</div>
+        <div class="value">No Tracking</div>
+      </div>
+      <div class="summary-card">
+        <div class="icon">✉️</div>
+        <div class="label">Spam</div>
+        <div class="value">Zero Tolerance</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <h2>Introduction</h2>
+      </div>
+      <p>
+        This Privacy Policy describes how our Pinterest API application ("the App") collects, uses, and handles your information when you use our services. By using the App, you agree to the collection and use of information in accordance with this policy.
+      </p>
+      <p>
+        This application is built for personal and development use and operates through the official Pinterest API. We respect your privacy and are committed to protecting any personal information you share with us.
+      </p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <h2>Information We Collect</h2>
+      </div>
+      <p>When you authorize our application via Pinterest OAuth 2.0, we may access:</p>
+      <ul>
+        <li>Your Pinterest profile information (name, username, profile picture)</li>
+        <li>Your public boards and pins (only what you explicitly authorize)</li>
+        <li>Basic account information necessary to authenticate you</li>
+      </ul>
+      <div class="highlight">
+        <p>⚡ We do <strong>not</strong> collect passwords, payment information, or any sensitive personal data. We only access what Pinterest's OAuth scopes allow and what you explicitly grant.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <h2>How We Use Your Information</h2>
+      </div>
+      <p>The information accessed through your Pinterest account is used solely to:</p>
+      <ul>
+        <li>Authenticate your identity and maintain your session</li>
+        <li>Perform actions you explicitly request (e.g., creating pins, reading boards)</li>
+        <li>Provide core features of the application</li>
+        <li>Improve the application's functionality and performance</li>
+      </ul>
+      <p>We do <strong>not</strong> use your data for advertising, profiling, or any commercial purposes.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <h2>Data Storage & Security</h2>
+      </div>
+      <p>
+        We take data security seriously. Any access tokens or credentials obtained through Pinterest OAuth are:
+      </p>
+      <ul>
+        <li>Stored locally on your own device only</li>
+        <li>Never transmitted to or stored on third-party servers</li>
+        <li>Encrypted when stored on disk</li>
+        <li>Automatically expired per Pinterest's token policies</li>
+      </ul>
+      <p>We implement industry-standard security measures to protect against unauthorized access, alteration, or disclosure of your data.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <h2>Third-Party Services</h2>
+      </div>
+      <p>
+        This application uses the official <strong>Pinterest API v5</strong>. Your interactions with Pinterest are governed by Pinterest's own Privacy Policy and Terms of Service.
+      </p>
+      <p>We do not share, sell, rent, or trade your personal information with any third parties for their commercial purposes.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">6</div>
+        <h2>Your Rights</h2>
+      </div>
+      <p>You have full control over your data. At any time, you can:</p>
+      <ul>
+        <li>Revoke app access via your <a href="https://www.pinterest.com/settings/security" style="color:var(--accent2)">Pinterest App Settings</a></li>
+        <li>Request deletion of any data we may hold</li>
+        <li>Ask for a copy of any data associated with your account</li>
+        <li>Opt out of any communications from us</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">7</div>
+        <h2>Children's Privacy</h2>
+      </div>
+      <p>
+        This application is not intended for use by individuals under the age of 13. We do not knowingly collect personal information from children under 13. If you believe we have inadvertently collected such information, please contact us immediately.
+      </p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">8</div>
+        <h2>Changes to This Policy</h2>
+      </div>
+      <p>
+        We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated revision date. We encourage you to review this policy periodically.
+      </p>
+    </div>
+
+    <div class="contact-section">
+      <h2>📬 Contact Us</h2>
+      <p>Have questions about this privacy policy? We're happy to help.</p>
+      <a href="https://github.com/hamza426-ahm" class="contact-btn">
+        <span>🐙</span> Contact via GitHub
+      </a>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Hamza's Pinterest App · Built with ❤️ · 
+      <a href="https://github.com/hamza426-ahm/code-samples">GitHub</a>
+    </p>
+  </footer>
+
+</body>
+</html>
